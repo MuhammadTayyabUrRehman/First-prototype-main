@@ -1,0 +1,400 @@
+/* NEPTABOLT CEO POLISH
+   Presentation-only layer. Existing copy, media, animation and behavior are untouched. */
+:root {
+  --ceo-pad: clamp(24px, 7.2vw, 122px);
+  --ceo-gap: clamp(28px, 5vw, 76px);
+}
+
+/* Shared page alignment */
+.ownership,
+.execution-console,
+.capabilities,
+.labs,
+.selected-work,
+.delivery,
+.engineering-standard,
+.final-cta {
+  padding-left: var(--ceo-pad);
+  padding-right: var(--ceo-pad);
+}
+
+/* Navigation: clean, compact and consistent without touching the menu logic. */
+.top-nav {
+  height: 76px;
+  padding-inline: var(--ceo-pad);
+}
+.technical-line {
+  top: 76px;
+  left: var(--ceo-pad);
+  right: var(--ceo-pad);
+}
+.desktop-links { gap: clamp(22px, 2.7vw, 44px); }
+.wordmark { font-size: 15px; }
+
+/* The recurring section-header rhythm: metadata, then headline + supporting copy. */
+.ownership__intro,
+.execution-console__header,
+.capabilities__header,
+.labs__header,
+.selected-work__header,
+.delivery__header,
+.engineering-standard__header {
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.capabilities__header,
+.labs__header,
+.selected-work__header,
+.delivery__header,
+.engineering-standard__header,
+.execution-console__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+  gap: var(--ceo-gap);
+  align-items: end;
+}
+
+.capabilities__header .phase-meta,
+.labs__header .phase-meta,
+.selected-work__header .phase-meta,
+.delivery__header .phase-meta,
+.engineering-standard__header .phase-meta,
+.execution-console__header .phase-meta {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(34px, 4vw, 58px);
+}
+
+.capabilities__header h2,
+.labs__header h2,
+.selected-work__header h2,
+.delivery__header h2,
+.engineering-standard__header h2,
+.execution-console__header h2 {
+  grid-column: 1;
+  margin: 0;
+  max-width: 980px;
+  text-wrap: balance;
+}
+
+.capabilities__header > p:last-child,
+.labs__header > p:last-child,
+.selected-work__header > p:last-child,
+.delivery__header > p:last-child,
+.engineering-standard__header > p:last-child,
+.execution-console__header > p:last-child {
+  grid-column: 2;
+  margin: 0 0 .25rem;
+  max-width: 410px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Ownership: give the giant statement and the premise their own lanes. */
+.ownership { padding-top: clamp(110px, 12vw, 175px); }
+.ownership__intro {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  column-gap: var(--ceo-gap);
+  align-items: end;
+}
+.ownership__intro .phase-meta {
+  margin-bottom: clamp(40px, 4vw, 60px);
+}
+.ownership__intro h2 {
+  max-width: 980px;
+  text-wrap: balance;
+}
+.ownership__premise {
+  max-width: 340px;
+  margin-bottom: .3rem;
+}
+.ownership__index { margin-top: clamp(86px, 9vw, 130px); }
+.ownership-row__trigger {
+  min-height: clamp(108px, 10vw, 155px);
+  grid-template-columns: 58px minmax(0, 1fr) 28px;
+  gap: 18px;
+}
+.ownership-row__title { max-width: 900px; }
+.ownership-row__panel { margin-left: 76px; }
+.ownership-row__panel > div {
+  grid-template-columns: minmax(240px, .75fr) minmax(280px, 1fr);
+  gap: var(--ceo-gap);
+}
+
+/* Architecture: keep the instrument centered rather than stretching to edges. */
+.execution-console { padding-top: clamp(155px, 13vw, 215px); }
+.execution-console__canvas {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+}
+
+/* Capabilities: primary list on the left, evidence/detail on the right. */
+.capabilities { padding-top: clamp(145px, 12vw, 205px); }
+.capabilities__system {
+  max-width: 1500px;
+  margin-inline: auto;
+  margin-top: clamp(70px, 7vw, 105px);
+  grid-template-columns: minmax(270px, .42fr) minmax(0, .9fr);
+  gap: var(--ceo-gap);
+}
+.capability-entry button { min-height: clamp(76px, 6vw, 100px); }
+.capability-canvas { min-height: 500px; }
+
+/* Labs: make this the visual showpiece, but reserve a real text lane. */
+.labs { padding-top: clamp(155px, 13vw, 220px); }
+.labs__products {
+  max-width: 1500px;
+  margin: clamp(72px, 8vw, 116px) auto 0;
+}
+.labs-product {
+  min-height: clamp(640px, 54vw, 800px);
+  padding: clamp(44px, 4.2vw, 64px) clamp(28px, 3.4vw, 58px) clamp(56px, 5.8vw, 78px);
+}
+.labs-product:before {
+  background: linear-gradient(90deg, rgba(17,17,16,.98) 0%, rgba(17,17,16,.94) 39%, rgba(17,17,16,.64) 55%, rgba(17,17,16,.12) 100%), linear-gradient(0deg, rgba(17,17,16,.52), transparent 42%, rgba(17,17,16,.12));
+}
+.labs-product__media,
+.labs-product--2 .labs-product__media,
+.labs-product--3 .labs-product__media {
+  inset: 0 0 0 45%;
+}
+.labs-product__scrim,
+.labs-product--2 .labs-product__scrim,
+.labs-product--3 .labs-product__scrim {
+  inset: 0 auto 0 0;
+  width: 54%;
+  background: linear-gradient(90deg, rgba(17,17,16,.97), rgba(17,17,16,.88) 72%, rgba(17,17,16,.2));
+  border: 0;
+  border-right: 1px solid rgba(238,236,230,.08);
+  clip-path: none;
+  backdrop-filter: none;
+}
+.labs-product__content {
+  width: min(52%, 700px);
+}
+.labs-product__identity {
+  grid-template-columns: 42px minmax(0,1fr);
+  row-gap: 18px;
+}
+.labs-product__identity h3 {
+  max-width: 640px;
+  font-size: clamp(54px, 6.5vw, 104px);
+  line-height: .86;
+}
+.labs-product__status {
+  grid-column: 2;
+  margin-top: 2px;
+}
+.labs-product__body {
+  margin: clamp(46px, 5vw, 68px) 0 0 42px;
+}
+.labs-product__copy > p {
+  max-width: 420px;
+  font-size: clamp(20px, 1.7vw, 27px);
+  line-height: 1.28;
+}
+.labs-product__secondary { max-width: 380px; margin-top: 16px; }
+.labs-product__copy > div {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+}
+.labs-product__ghost { opacity: .48; }
+
+/* Selected work: one strong title, then evidence. */
+.selected-work { padding-top: clamp(150px, 13vw, 215px); }
+.case-records {
+  max-width: 1500px;
+  margin: clamp(70px, 8vw, 115px) auto 0;
+}
+.case-record {
+  min-height: clamp(520px, 44vw, 660px);
+  grid-template-columns: 64px minmax(300px, 1fr) minmax(380px, 1.05fr);
+  gap: var(--ceo-gap);
+  padding-block: clamp(44px, 4.2vw, 64px);
+}
+.case-record__sector { margin-bottom: 30px; }
+.case-record__main h3 { max-width: 720px; }
+.case-record__context { max-width: 500px; margin-top: 30px; }
+.case-record__focus { margin-top: 34px; }
+.case-record__handover { padding-top: 34px; }
+
+/* How we work: preserve the horizontal rail but give the header breathing room. */
+.delivery { padding-top: clamp(150px, 13vw, 215px); }
+.delivery__rail { max-width: 1500px; margin: clamp(72px, 8vw, 112px) auto 0; }
+.delivery-stage { min-height: 230px; }
+.delivery-stage p { max-width: 225px; }
+
+/* Engineering Standard: the specific overlap-prone area gets a stable 3-column grid. */
+.engineering-standard { padding-top: clamp(155px, 13vw, 220px); }
+.engineering-standard__principles {
+  max-width: 1500px;
+  margin: clamp(70px, 8vw, 112px) auto 0;
+}
+.standard-principle {
+  grid-template-columns: 54px minmax(0, 1fr) minmax(300px, 380px);
+  column-gap: var(--ceo-gap);
+  align-items: center;
+  min-height: clamp(145px, 11vw, 180px);
+}
+.standard-principle h3 {
+  max-width: 900px;
+  font-size: clamp(44px, 6vw, 96px);
+  line-height: .84;
+  white-space: nowrap;
+}
+.standard-principle p {
+  align-self: center;
+  max-width: 350px;
+  margin: 0;
+  line-height: 1.72;
+}
+
+/* Final CTA */
+.final-cta { padding-top: clamp(130px, 11vw, 180px); }
+.final-cta__content { max-width: 960px; }
+.final-cta h2 { max-width: 920px; }
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .capabilities__header,
+  .labs__header,
+  .selected-work__header,
+  .delivery__header,
+  .engineering-standard__header,
+  .execution-console__header {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
+  }
+  .labs-product__media,
+  .labs-product--2 .labs-product__media,
+  .labs-product--3 .labs-product__media { inset: 0 0 0 39%; }
+  .labs-product__content { width: min(59%, 650px); }
+  .labs-product__identity h3 { font-size: clamp(50px, 7vw, 88px); }
+  .standard-principle { grid-template-columns: 44px minmax(0,1fr) minmax(250px,.62fr); }
+  .standard-principle h3 { font-size: clamp(42px, 5.9vw, 78px); }
+}
+
+/* Mobile: stack content instead of allowing overlays to compete. */
+@media (max-width: 900px) {
+  .top-nav {
+    height: 68px;
+    padding-inline: 22px;
+  }
+  .technical-line { top: 68px; left: 22px; right: 22px; }
+
+  .capabilities__header,
+  .labs__header,
+  .selected-work__header,
+  .delivery__header,
+  .engineering-standard__header,
+  .execution-console__header {
+    display: block;
+  }
+  .capabilities__header .phase-meta,
+  .labs__header .phase-meta,
+  .selected-work__header .phase-meta,
+  .delivery__header .phase-meta,
+  .engineering-standard__header .phase-meta,
+  .execution-console__header .phase-meta { margin-bottom: 52px; }
+  .capabilities__header > p:last-child,
+  .labs__header > p:last-child,
+  .selected-work__header > p:last-child,
+  .delivery__header > p:last-child,
+  .engineering-standard__header > p:last-child,
+  .execution-console__header > p:last-child {
+    margin: 30px 0 0;
+    max-width: 440px;
+  }
+
+  .ownership__intro { grid-template-columns: 1fr; }
+  .ownership__premise { margin-top: 28px; }
+  .ownership-row__trigger { grid-template-columns: 44px minmax(0,1fr) 22px; }
+  .ownership-row__panel { margin-left: 62px; }
+
+  .labs-product { min-height: 650px; }
+  .labs-product__media,
+  .labs-product--2 .labs-product__media,
+  .labs-product--3 .labs-product__media { inset: 38% -5% 0 15%; }
+  .labs-product__scrim,
+  .labs-product--2 .labs-product__scrim,
+  .labs-product--3 .labs-product__scrim {
+    width: 100%;
+    height: 62%;
+    background: linear-gradient(180deg, rgba(17,17,16,.98), rgba(17,17,16,.91) 78%, rgba(17,17,16,.3));
+    border-right: 0;
+    border-bottom: 1px solid rgba(238,236,230,.06);
+  }
+  .labs-product__content { width: 100%; }
+  .labs-product__identity h3 { font-size: clamp(50px, 10vw, 80px); }
+  .labs-product__body { margin-left: 44px; }
+
+  .case-record {
+    grid-template-columns: 64px minmax(0,1fr);
+    gap: 28px;
+  }
+  .case-record__technical { grid-column: 2; }
+
+  .standard-principle {
+    grid-template-columns: 36px minmax(0,1fr);
+    gap: 14px;
+    min-height: 0;
+    align-items: start;
+    padding-block: 28px 34px;
+  }
+  .standard-principle h3 {
+    white-space: normal;
+    font-size: clamp(38px, 9vw, 64px);
+  }
+  .standard-principle p {
+    grid-column: 2;
+    margin-top: 10px;
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 680px) {
+  .ownership,
+  .execution-console,
+  .capabilities,
+  .labs,
+  .selected-work,
+  .delivery,
+  .engineering-standard,
+  .final-cta { padding-left: 22px; padding-right: 22px; }
+
+  .hero { padding-left: 22px; padding-right: 22px; }
+
+  .ownership { padding-top: 96px; }
+  .ownership__index { margin-top: 70px; }
+  .ownership-row__trigger { min-height: 94px; grid-template-columns: 34px minmax(0,1fr) 18px; gap: 8px; }
+  .ownership-row__panel { margin-left: 42px; }
+
+  .capabilities,
+  .labs,
+  .selected-work,
+  .delivery,
+  .engineering-standard { padding-top: 140px; }
+
+  .labs__products { margin-top: 68px; }
+  .labs-product,
+  .labs-product--2,
+  .labs-product--3 { min-height: 650px; padding: 36px 22px 64px; }
+  .labs-product__media,
+  .labs-product--2 .labs-product__media,
+  .labs-product--3 .labs-product__media { inset: 42% -10% 0 -7%; }
+  .labs-product__identity { grid-template-columns: 34px minmax(0,1fr); }
+  .labs-product__identity h3 { font-size: clamp(46px, 13vw, 66px); }
+  .labs-product__body { margin: 30px 0 0 34px; }
+  .labs-product__copy > p { max-width: 310px; font-size: 20px; }
+  .labs-product__secondary { max-width: 300px; font-size: 12px; }
+
+  .case-record { display: block; padding-block: 44px 70px; }
+  .case-record__main { margin-top: 24px; }
+  .case-record__technical { margin-top: 44px; }
+
+  .delivery__rail { margin-top: 72px; }
+  .standard-principle { grid-template-columns: 28px minmax(0,1fr); gap: 14px; }
+  .standard-principle h3 { font-size: clamp(36px, 11vw, 54px); }
+  .standard-principle p { font-size: 13px; }
+}
