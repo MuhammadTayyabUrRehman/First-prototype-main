@@ -7,12 +7,10 @@
 
 /* Shared page alignment */
 .ownership,
-.execution-console,
 .capabilities,
 .labs,
 .selected-work,
 .delivery,
-.engineering-standard,
 .final-cta {
   padding-left: var(--ceo-pad);
   padding-right: var(--ceo-pad);
@@ -33,12 +31,10 @@
 
 /* The recurring section-header rhythm: metadata, then headline + supporting copy. */
 .ownership__intro,
-.execution-console__header,
 .capabilities__header,
 .labs__header,
 .selected-work__header,
-.delivery__header,
-.engineering-standard__header {
+.delivery__header {
   max-width: 1500px;
   margin-inline: auto;
 }
@@ -46,9 +42,7 @@
 .capabilities__header,
 .labs__header,
 .selected-work__header,
-.delivery__header,
-.engineering-standard__header,
-.execution-console__header {
+.delivery__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
   gap: var(--ceo-gap);
@@ -58,9 +52,7 @@
 .capabilities__header .phase-meta,
 .labs__header .phase-meta,
 .selected-work__header .phase-meta,
-.delivery__header .phase-meta,
-.engineering-standard__header .phase-meta,
-.execution-console__header .phase-meta {
+.delivery__header .phase-meta {
   grid-column: 1 / -1;
   margin-bottom: clamp(34px, 4vw, 58px);
 }
@@ -68,9 +60,7 @@
 .capabilities__header h2,
 .labs__header h2,
 .selected-work__header h2,
-.delivery__header h2,
-.engineering-standard__header h2,
-.execution-console__header h2 {
+.delivery__header h2 {
   grid-column: 1;
   margin: 0;
   max-width: 980px;
@@ -80,9 +70,7 @@
 .capabilities__header > p:last-child,
 .labs__header > p:last-child,
 .selected-work__header > p:last-child,
-.delivery__header > p:last-child,
-.engineering-standard__header > p:last-child,
-.execution-console__header > p:last-child {
+.delivery__header > p:last-child {
   grid-column: 2;
   margin: 0 0 .25rem;
   max-width: 410px;
@@ -122,11 +110,6 @@
 }
 
 /* Architecture: keep the instrument centered rather than stretching to edges. */
-.execution-console { padding-top: clamp(155px, 13vw, 215px); }
-.execution-console__canvas {
-  width: min(1240px, 100%);
-  margin-inline: auto;
-}
 
 /* Capabilities: primary list on the left, evidence/detail on the right. */
 .capabilities { padding-top: clamp(145px, 12vw, 205px); }
@@ -227,29 +210,6 @@
 .delivery-stage p { max-width: 225px; }
 
 /* Engineering Standard: the specific overlap-prone area gets a stable 3-column grid. */
-.engineering-standard { padding-top: clamp(155px, 13vw, 220px); }
-.engineering-standard__principles {
-  max-width: 1500px;
-  margin: clamp(70px, 8vw, 112px) auto 0;
-}
-.standard-principle {
-  grid-template-columns: 54px minmax(0, 1fr) minmax(300px, 380px);
-  column-gap: var(--ceo-gap);
-  align-items: center;
-  min-height: clamp(145px, 11vw, 180px);
-}
-.standard-principle h3 {
-  max-width: 900px;
-  font-size: clamp(44px, 6vw, 96px);
-  line-height: .84;
-  white-space: nowrap;
-}
-.standard-principle p {
-  align-self: center;
-  max-width: 350px;
-  margin: 0;
-  line-height: 1.72;
-}
 
 /* Final CTA */
 .final-cta { padding-top: clamp(130px, 11vw, 180px); }
@@ -261,9 +221,7 @@
   .capabilities__header,
   .labs__header,
   .selected-work__header,
-  .delivery__header,
-  .engineering-standard__header,
-  .execution-console__header {
+  .delivery__header {
     grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
   }
   .labs-product__media,
@@ -271,8 +229,6 @@
   .labs-product--3 .labs-product__media { inset: 0 0 0 39%; }
   .labs-product__content { width: min(59%, 650px); }
   .labs-product__identity h3 { font-size: clamp(50px, 7vw, 88px); }
-  .standard-principle { grid-template-columns: 44px minmax(0,1fr) minmax(250px,.62fr); }
-  .standard-principle h3 { font-size: clamp(42px, 5.9vw, 78px); }
 }
 
 /* Mobile: stack content instead of allowing overlays to compete. */
@@ -286,23 +242,17 @@
   .capabilities__header,
   .labs__header,
   .selected-work__header,
-  .delivery__header,
-  .engineering-standard__header,
-  .execution-console__header {
+  .delivery__header {
     display: block;
   }
   .capabilities__header .phase-meta,
   .labs__header .phase-meta,
   .selected-work__header .phase-meta,
-  .delivery__header .phase-meta,
-  .engineering-standard__header .phase-meta,
-  .execution-console__header .phase-meta { margin-bottom: 52px; }
+  .delivery__header .phase-meta { margin-bottom: 52px; }
   .capabilities__header > p:last-child,
   .labs__header > p:last-child,
   .selected-work__header > p:last-child,
-  .delivery__header > p:last-child,
-  .engineering-standard__header > p:last-child,
-  .execution-console__header > p:last-child {
+  .delivery__header > p:last-child {
     margin: 30px 0 0;
     max-width: 440px;
   }
@@ -334,33 +284,14 @@
     gap: 28px;
   }
   .case-record__technical { grid-column: 2; }
-
-  .standard-principle {
-    grid-template-columns: 36px minmax(0,1fr);
-    gap: 14px;
-    min-height: 0;
-    align-items: start;
-    padding-block: 28px 34px;
-  }
-  .standard-principle h3 {
-    white-space: normal;
-    font-size: clamp(38px, 9vw, 64px);
-  }
-  .standard-principle p {
-    grid-column: 2;
-    margin-top: 10px;
-    max-width: 380px;
-  }
 }
 
 @media (max-width: 680px) {
   .ownership,
-  .execution-console,
   .capabilities,
   .labs,
   .selected-work,
   .delivery,
-  .engineering-standard,
   .final-cta { padding-left: 22px; padding-right: 22px; }
 
   .hero { padding-left: 22px; padding-right: 22px; }
@@ -373,8 +304,7 @@
   .capabilities,
   .labs,
   .selected-work,
-  .delivery,
-  .engineering-standard { padding-top: 140px; }
+  .delivery { padding-top: 140px; }
 
   .labs__products { margin-top: 68px; }
   .labs-product,
@@ -394,7 +324,4 @@
   .case-record__technical { margin-top: 44px; }
 
   .delivery__rail { margin-top: 72px; }
-  .standard-principle { grid-template-columns: 28px minmax(0,1fr); gap: 14px; }
-  .standard-principle h3 { font-size: clamp(36px, 11vw, 54px); }
-  .standard-principle p { font-size: 13px; }
 }

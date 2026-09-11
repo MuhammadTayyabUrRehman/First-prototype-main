@@ -4,6 +4,8 @@ type Gsap = {
   registerPlugin: (plugin: ScrollTrigger) => void
   context: (callback: () => void, scope?: Element | string) => GsapContext
   to: (target: string | Element, vars: Record<string, unknown>) => unknown
+  fromTo: (target: string | Element, from: Record<string, unknown>, to: Record<string, unknown>) => unknown
+  matchMedia: () => { add: (query: string, callback: () => (() => void)) => void; revert: () => void }
 }
 
 declare global {

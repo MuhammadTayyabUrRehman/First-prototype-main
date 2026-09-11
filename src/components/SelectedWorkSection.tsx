@@ -16,22 +16,22 @@ const cases: CaseStudy[] = [
 ]
 
 export default function SelectedWorkSection() {
-  return <section id="work" className="selected-work" aria-labelledby="work-title">
+  return <section id="work" className="selected-work" data-nav-tone="mineral" aria-labelledby="work-title">
     <header className="selected-work__header">
-      <p className="phase-meta"><span>06</span> / SELECTED WORK</p>
-      <h2 id="work-title">THE WORK<br />WITHOUT THE THEATRE<span>.</span></h2>
-      <p>Selected engagements are shown by problem, architecture and handover rather than by logo or unverifiable performance claims.</p>
+      <p className="phase-meta"><span>05</span> / SELECTED SYSTEMS</p>
+      <h2 id="work-title">THE INTERFACE WAS<br />ONLY PART OF THE JOB<span>.</span></h2>
+      <p>Selected system patterns where workflow, architecture, connectivity, or deployment shaped the product as much as the screen.</p>
     </header>
     <div className="case-records">
       {cases.map((caseStudy, index) => <article className="case-record" key={caseStudy.title.join(' ')}>
-        <div className="case-record__number" aria-hidden="true">0{index + 1}</div>
+        <p className="case-record__sector">{caseStudy.sector}</p>
+        <div className="case-record__number">0{index + 1}</div>
         <div className="case-record__main">
-          <p className="case-record__sector">{caseStudy.sector}</p>
           <h3>{caseStudy.title[0]}<br /><span>{caseStudy.title[1]}</span></h3>
           <p className="case-record__context">{caseStudy.context}</p>
         </div>
+        <LabsMedia {...caseStudy.media} tone="light" className="case-record__media" />
         <div className="case-record__technical">
-          <LabsMedia {...caseStudy.media} tone="light" className="case-record__media" preload={index === 0 ? 'metadata' : 'none'} />
           <div className="case-record__focus"><span>FOCUS</span>{caseStudy.focus.map((item) => <p key={item}>{item}</p>)}</div>
           {caseStudy.handover && <div className="case-record__handover"><span>HANDOVER</span>{caseStudy.handover.map((item) => <i key={item}>{item}</i>)}</div>}
         </div>

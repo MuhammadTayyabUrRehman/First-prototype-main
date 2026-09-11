@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# NEPTABOLT
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+One-page enterprise engineering website. This working project is **First-prototype-main**.
+Read AGENTS.md for implementation constraints and CONTENT.md for canonical copy.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Node 22.12+ (verified with Node 24), npm.
 
-## React Compiler
+- `npm ci`
+- `npm run dev`
+- `npm run typecheck`
+- `npm run lint`
+- `npm run build`
+- `npm run preview`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The build runs TypeScript, Vite, then prerenders the actual React tree into
+`dist/index.html`. Deploy the contents of `dist/` to a static host at its root.
+No application server or additional routes are required. The production page
+contains full HTML without JavaScript; hydration enables the interactions.
+Development uses Vite's normal client rendering.
 
-## Expanding the ESLint configuration
+## Architecture
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+00 Hero → 01 System → 02 Direction → 03 Ownership → 04 Capabilities →
+05 Selected Systems → 06 Labs → 07 Delivery → 08 Leadership → 09 Contact → Footer.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Custom CSS retains Space Grotesk, Manrope and DM Mono with obsidian/mineral surfaces.
+`integration.css` contains the final responsive composition layer.
+The existing version-pinned GSAP/ScrollTrigger CDN is optional progressive enhancement;
+content and navigation do not depend on it. Access and cleanup are centralized.
+No WebGL, new UI framework or runtime server was added.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Media and logo
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+`LabsMedia` shares poster-first rendering, near-viewport source attachment,
+offscreen/background-tab pause, error fallback and reduced-motion stills.
+The footer also offers a manual video-pause control.
+Original CGI files are preserved. Some supplied Labs JPEGs depict a different
+composition from their MP4s: wrapper dimensions/grade match, but the imagery itself
+cannot be identical without revised approved posters.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`public/media/logo/logo.svg` is a genuine two-color contour trace, not a bitmap
+wrapper. The original PNG is retained. The tracing helper requires Python/OpenCV
+only if regenerating the SVG; it is not part of install, build or runtime.
+The existing navigation wordmark and hero masks are preserved.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Contact / deployment configuration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+No submission backend or email service was present. The validated project form
+opens an encoded email draft to info@neptabolt.com. It explicitly reports
+**prepared, not sent**, retains the brief, and offers a retry link and direct contact.
+An installed email application is required. With JavaScript disabled, direct
+email/telephone links remain available. No personal information is posted to a server
+or stored by the application.
+
+Set a verified deployment origin before adding a canonical URL, og:url and an
+absolute og:image URL. No domain, endpoint, deployment account or credentials
+were invented. Existing web fonts and the GSAP CDN need network access; the
+page retains readable font fallbacks and a static composition without them.
+
+## Browser checks
+
+`scripts/qa.mjs` and `scripts/browser-check.mjs` use Chrome DevTools on localhost
+port 9232. They require a locally running preview on 5179 (or QA_URL).
+Screenshots and reports go to the OS temporary directory, not the build.
+Checks cover 320–1920px viewports. See INTEGRATION-NOTES.md for findings and limits.
