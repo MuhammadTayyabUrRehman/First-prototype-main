@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { emailDraft, validateForm } from '../lib/contact'
 import { ArrowUpRight } from 'lucide-react'
 
 const types = ['AI / RAG / Agents', 'Automation', 'SaaS Product', 'Web Application', 'Android / Mobile Application', 'Internal Operations Platform', 'Backend / API / Integration', 'DevOps / Infrastructure', 'Existing Product Review', 'Other']
@@ -16,22 +17,17 @@ export default function FinalCtaSection() {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const data = new FormData(form)
-    const value = (name: string) => String(data.get(name) || '').trim()
-    const next: Record<string, string> = {}
-    for (const name of ['name', 'email', 'company', 'type', 'brief']) if (!value(name)) next[name] = 'Please complete this field.'
-    if (value('email') && !(form.elements.namedItem('email') as HTMLInputElement).validity.valid) next.email = 'Enter a valid email address.'
+    const { value, errors: next } = validateForm(form, ['name', 'email', 'company', 'type', 'brief'])
     setErrors(next)
     if (Object.keys(next).length) {
       setHandoff('')
       ;(form.elements.namedItem(Object.keys(next)[0]) as HTMLElement)?.focus()
       return
     }
-    const body = [`Name: ${value('name')}`, `Work email: ${value('email')}`, `Company: ${value('company')}`, `Project type: ${value('type')}`, `Budget: ${value('budget') || 'Not specified'}`, `Timeline: ${value('timeline') || 'Not specified'}`, '', 'What needs to work?', value('brief')].join('\n')
-    const link = `mailto:info@neptabolt.com?subject=${encodeURIComponent('Project brief — ' + value('company'))}&body=${encodeURIComponent(body)}`
+    const link = emailDraft('Project brief — ' + value('company'), [['Name', value('name')], ['Work email', value('email')], ['Company', value('company')], ['Project type', value('type')], ['Budget', value('budget')], ['Timeline', value('timeline')], ['What needs to work?', value('brief')]])
     setHandoff(link)
     // This prepares an email; it is not a server submission or a receipt.
-    window.location.href = link
+    window.location.assign(link)
   }
   const error = (name: string) => errors[name] && <span id={`error-${name}`} className="form-error">{errors[name]}</span>
   const renderField = (field: (typeof fields)[number]) => <div className={`form-field form-field--${field.name}`} key={field.name}><label htmlFor={`brief-${field.name}`}>{field.label}{field.required ? ' *' : ' (optional)'}</label><input id={`brief-${field.name}`} name={field.name} type={field.name === 'email' ? 'email' : 'text'} autoComplete={field.autoComplete} required={field.required} maxLength={field.name === 'email' ? 254 : 160} aria-invalid={!!errors[field.name]} aria-describedby={errors[field.name] ? `error-${field.name}` : undefined} />{error(field.name)}</div>

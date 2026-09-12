@@ -237,7 +237,7 @@ Production-ready engineering foundations designed to give teams a faster startin
 ### 01 / NEPTABOLT AI PLATFORM
 
 **Status**  
-LIVE
+Status withheld pending a verified reachable product URL. Canonical data: src/data/portfolio.ts.
 
 **Primary line**  
 Enterprise AI infrastructure.
@@ -252,7 +252,7 @@ ENTERPRISE SECURITY
 ### 02 / DEVOPS ACCELERATOR
 
 **Status**  
-LIVE
+Status withheld pending a verified reachable product URL. Canonical data: src/data/portfolio.ts.
 
 **Primary line**  
 Production infrastructure and CI/CD foundations.
@@ -464,3 +464,55 @@ Do not make every section follow:
 eyebrow → heading → paragraph → three cards → CTA.
 
 The site should read like an engineered argument, not a generated landing-page template.
+
+## Technology strip
+
+THE STACK WE BUILD ON — a compact carousel after System Architecture.
+Canonical labels: src/components/TechnologyCarousel.tsx.
+React, TypeScript, Next.js, Tailwind CSS, Vite, Terraform, Kubernetes, Stripe,
+RAG, CI/CD, APIs and Containers. These reflect the repository stack and supplied
+Labs/engineering content; no partnership or certification is implied.
+
+## Company functionality — production completion pass
+
+### Built & Running / Portfolio
+
+Canonical product copy, media and statuses: `src/data/portfolio.ts`.
+This dataset is shared by Labs, the live evidence ledger and /portfolio.
+Only a LIVE item with a checked URL and verification date enters Built & Running.
+No verified live URLs were supplied; the homepage ledger is withheld without empty space.
+Portfolio presents the three supplied engineering foundations, not fabricated shipped-client proof.
+Heading: THE SYSTEMS UNDERNEATH.
+Introduction: Reusable engineering foundations from NEPTABOLT Labs.
+Homepage link: VIEW THE PORTFOLIO.
+External actions appear only when real destinations exist.
+
+### Careers
+
+Canonical copy/openings: `src/data/careers.ts`.
+Heading: BUILD THINGS THAT HAVE TO WORK.
+We are interested in people who can work through ambiguity, care about the system behind the interface, and leave code another engineer can continue.
+Internships: For developers and designers looking for production exposure rather than observation-only placements.
+Open roles: Permanent and contract opportunities are listed when a real position is open.
+Empty state: NO OPEN ROLES AT PRESENT.
+Actions: APPLY FOR INTERNSHIP / PREPARE APPLICATION.
+The application opens the visitor's email app; the visitor must attach a CV and send it.
+APPLICATION PREPARED — NOT SENT.
+No paid/remote/duration/location or job-conversion promises are made.
+
+### FAQ
+
+Heading: BEFORE THE FIRST CONVERSATION.
+Canonical questions and complete answers: `src/data/faq.ts`.
+Topics: build scope, existing products, source ownership, infrastructure, AI integration,
+handover and internship applications. Ownership/licensing/support details remain subject
+to the project agreement, not new contractual guarantees.
+
+### Legal references
+
+/privacy, /cookies and /terms are addressable contact-only shells until approved.
+Canonical gated documents: `src/data/legal.ts` — DRAFT STRUCTURE ONLY.
+No policy substance or review date has been invented. Unapproved shells are noindex.
+Public wording: For [privacy/cookies/terms] enquiries, contact info@neptabolt.com.
+Review and approval are required before these can represent completed policies.
+Security enquiries use the same verified company email, not an invented security address.

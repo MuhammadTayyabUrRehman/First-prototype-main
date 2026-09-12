@@ -1,8 +1,9 @@
 import { useEffect, type RefObject } from 'react'
 import { getMotion } from '../lib/motion'
 
-export function usePageMotion(ref: RefObject<HTMLDivElement | null>) {
+export function usePageMotion(ref: RefObject<HTMLDivElement | null>, enabled = true) {
   useEffect(() => {
+    if (!enabled) return
     let revert: (() => void) | undefined
     const start = () => {
       if (revert || !ref.current) return
@@ -24,5 +25,5 @@ export function usePageMotion(ref: RefObject<HTMLDivElement | null>) {
     start()
     window.addEventListener('load', start)
     return () => { window.removeEventListener('load', start); revert?.() }
-  }, [ref])
+  }, [ref, enabled])
 }
