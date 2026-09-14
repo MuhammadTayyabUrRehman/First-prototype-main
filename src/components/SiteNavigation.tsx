@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigation } from '../lib/navigation'
+import BrandLogo from './BrandLogo'
 
 export default function SiteNavigation({ home = true }: { home?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -40,7 +41,7 @@ export default function SiteNavigation({ home = true }: { home?: boolean }) {
 
   return <>
     <nav className={`top-nav ${isScrolled ? 'top-nav--scrolled' : ''} ${navTheme === 'mineral' ? 'top-nav--mineral' : ''}`} aria-label="Main navigation">
-      <a className="wordmark" href={home ? '#top' : '/#top'} aria-label="NEPTABOLT"><span className="nav-symbol" aria-hidden="true"><img src="/media/logo/logo.svg" alt="" width={1140} height={649} /></span><span className="nav-word">NEPTABOLT<span>.</span></span></a>
+      <a className="wordmark" href={home ? '#top' : '/#top'} aria-label="NEPTABOLT home"><BrandLogo /></a>
       <div className="desktop-links">{navigation.map(([label, href]) => <a href={home ? href : `/${href}`} key={label}>{label}</a>)}</div>
       <a className="nav-project" href={home ? '#start' : '/#start'}>Start a project <ArrowUpRight size={15} aria-hidden="true" /></a>
       <button ref={menuRef} className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation">{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>

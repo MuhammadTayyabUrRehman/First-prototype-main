@@ -2,7 +2,6 @@ import SiteNavigation from './SiteNavigation'
 import SiteFooter from './SiteFooter'
 import { portfolioItems } from '../data/portfolio'
 import { legalDocuments } from '../data/legal'
-import { contact } from '../lib/contact'
 
 export default function SecondaryPage({ path }: { path: string }) {
   const key = path.replace(/^\/|\/$/g, '')
@@ -22,7 +21,12 @@ export default function SecondaryPage({ path }: { path: string }) {
         </article>)}</div>
       </> : document ? <article className="legal-document">
         <p className="phase-meta">NEPTABOLT / DOCUMENTS</p><h1>{document.title}</h1>
-        {document.approved ? <>{document.updated && <p>Last updated: {document.updated}</p>}{document.sections.map(section => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}</> : <p>For {document.title.toLowerCase()} enquiries, contact <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>}
+        <p>Last updated: {document.updated}</p>
+        {document.sections.map((section, index) => <section key={`${section.heading ?? 'section'}-${index}`}>
+          {section.heading && <h2>{section.heading}</h2>}
+          {section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph === 'Do not send confidential or commercially sensitive information through the contact form. Until an NDA is in place, we cannot treat what you send as confidential — ask us for one first, and we will sign it before you share anything material. Information you do submit is handled as described in our privacy policy.' ? <>Do not send confidential or commercially sensitive information through the contact form. Until an NDA is in place, we cannot treat what you send as confidential — ask us for one first, and we will sign it before you share anything material. Information you do submit is handled as described in our <a href="/privacy">privacy policy</a>.</> : paragraph}</p>)}
+          {section.bullets && <ul>{section.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
+        </section>)}
         <a href="/">BACK TO SITE ↗</a>
       </article> : <article className="legal-document"><p className="phase-meta">404 / NOT FOUND</p><h1>NO PAGE HERE.</h1><a href="/">BACK TO SITE ↗</a></article>}
     </main>

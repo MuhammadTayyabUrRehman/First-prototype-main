@@ -1,0 +1,39 @@
+/* Use the supplied typeface if installed; retain the site family until the font asset is supplied. */
+@font-face {
+  font-family: 'Arista 2.0';
+  src: local('Arista 2.0'), local('Arista2.0');
+  font-display: swap;
+}
+
+.wordmark { min-height: 44px; }
+.wordmark .brand-logo,
+.site-footer__brand .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+}
+.brand-logo__symbol { display: block; flex: 0 0 auto; width: 35px; height: 32px; }
+.wordmark .brand-logo__name,
+.site-footer__brand .brand-logo__name {
+  display: block;
+  margin: 0;
+  color: inherit;
+  font: 600 17px/1 'Arista 2.0', 'Space Grotesk', sans-serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.wordmark .brand-logo__period,
+.site-footer__brand .brand-logo__period {
+  display: inline;
+  margin: 0;
+  color: var(--ember);
+  font: inherit;
+  letter-spacing: inherit;
+}
+@media (max-width: 680px) {
+  .wordmark .brand-logo { gap: 8px; }
+  .wordmark .brand-logo__symbol { width: 30px; height: 28px; }
+  .wordmark .brand-logo__name { font-size: 15px; }
+}
